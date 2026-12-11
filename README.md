@@ -24,7 +24,7 @@ Last packaged on 2026-11-19.
 ### Output
 - **Output Dimension:** `2`
 - **Output Consistency:** `Fixed`
-- **Interpretation:** Probability of efflux-deficient Escherichia coli growth inhibition at 5 micromolar, from subset-trained and full-screen models.
+- **Interpretation:** Probability of efflux-deficient Escherichia coli growth inhibition at 5 micromolar, from subset-trained and full-screen models. The training data are licensed for non-commercial use only (CC BY-NC 4.0).
 
 Below are the **Output Columns** of the model:
 | Name | Type | Direction | Description |
