@@ -1,0 +1,74 @@
+{
+  "eos_id": "eos5nqn",
+  "slug": "gneprop-ecoli",
+  "task": "Annotation",
+  "subtask": "Activity prediction",
+  "ml_task": "classification",
+  "status": "partial",
+  "caveat": "Only one of the two outputs has data. Both predict activity on E. coli without the TolC pump, not on the normal strain. The full screen behind hts_activity was not published. Not for commercial use.",
+  "licence_note": "CC BY-NC-ND 4.0 is the licence of the preprint, copied from the October record. The authors' repository says the data is CC BY-NC 4.0.",
+  "label_origin": "measured",
+  "negatives": "measured",
+  "training_subset": "full",
+  "data_match": "exact",
+  "endpoints": [
+    {
+      "name": "tolc_activity",
+      "status": "extracted",
+      "file": "data/tolc_activity.csv",
+      "n_rows": 115519,
+      "n_positives": 2918,
+      "label_type": "binarised",
+      "label_rule": "1: growth of E. coli without TolC reduced by more than 80% at 5 uM; 0: by less than 20%",
+      "cut_chosen_by": "authors",
+      "n_excluded": 0,
+      "n_dropped": 0,
+      "n_unparseable_smiles": 0,
+      "source": "https://eosvc-models-public.s3.eu-central-1.amazonaws.com/eos5nqn/model/framework/fit/GNEtolC.csv",
+      "source_key": "columns SMILES and Activity_tolC",
+      "dataset_url": "https://github.com/Genentech/gneprop#data-availability",
+      "data_license": "CC-BY-NC-ND-4.0",
+      "data_license_source": "https://doi.org/10.1101/2024.09.11.612340",
+      "data_license_basis": "paper-license",
+      "evidence": "December 2026 review: stored file equals GNEtolC.csv in order. Paper, Methods, for the cut. The output is the mean of 8 networks (checkpoint 20250819-093608), each trained on its own split by scaffold; the split file dataset_100k_v1.pkl is in the authors' Drive folder",
+      "confidence": "high",
+      "note": "The networks saw between 49% and 83% of the table each, and all but 71 rows together (counted in the split file). Compounds between the two limits are not in the file."
+    },
+    {
+      "name": "hts_activity",
+      "status": "unreleased",
+      "reason_code": "not_released",
+      "reason": "Trained on the full Genentech screen of about 2 million compounds; the authors released only the part behind tolc_activity.",
+      "dataset_url": "https://doi.org/10.1101/2024.09.11.612340",
+      "evidence": "Description of checkpoint 20250811-202022 in the gneprop repository; December 2026 review",
+      "confidence": "high"
+    }
+  ],
+  "migration": {
+    "from": "October 2026 collection record (README and tables)",
+    "collected": "October 2026",
+    "converted": "2026-12-24"
+  },
+  "libraries": [
+    {
+      "name": "zinc15-gneprop-pretraining",
+      "status": "pointer",
+      "dataset_role": "self-supervised-pretraining",
+      "dataset": "ZINC15 molecules used to pretrain GNEprop (zinc15_cell_screening_GNE_all_081320_normalized_unique.csv.tgz)",
+      "n_compounds": 122000000,
+      "label_type": "none",
+      "reason_code": "public_dataset",
+      "reason": "122 million molecules, public in the authors' Drive folder, so it is linked.",
+      "dataset_url": "https://drive.google.com/drive/folders/1g3wZFa0jxadElcayJR0euvCWTWymXZ1J",
+      "data_license": "CC-BY-NC-4.0",
+      "data_license_source": "https://github.com/Genentech/gneprop#data-availability",
+      "data_license_basis": "repo-license",
+      "evidence": "README of Genentech/gneprop: data availability, and the training commands with --pretrain_path; paper, Methods: 122 million molecules, 110 million of them for training",
+      "confidence": "high",
+      "note": "ZINC itself gives no open licence. Which pretrained weights each network started from was not checked in the files.",
+      "label_origin": "none",
+      "training_subset": "none",
+      "data_match": "none"
+    }
+  ]
+}
